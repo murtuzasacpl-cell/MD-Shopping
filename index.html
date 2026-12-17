@@ -40,7 +40,7 @@ dialog h2{font-size:22px;margin-bottom:8px}dialog p{margin:0 0 14px}dialog label
 select{min-height:50px}dialog label+*{margin-bottom:14px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 14px;padding:3px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:1.5px solid var(--soft);padding:0 16px;font-size:15px}.tabs [aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
-.head{display:flex;align-items:center;gap:4px;margin-bottom:12px}.head h1{margin:0}.head .e{width:44px;color:var(--soft)}
+.head{display:flex;align-items:center;gap:4px;margin-bottom:12px}.head h1{margin:0}.head .e{width:44px;color:var(--soft)}.head{flex-wrap:wrap}#wipe{margin-inline-start:auto;border:1.5px solid var(--soft);font-size:15px;padding:0 14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.row #group{border:1.5px solid var(--soft);font-size:15px;padding:0 14px}
 li.h{padding:16px 16px 6px;font-size:15px;font-weight:700;color:#1E6A12}
 #dups{max-height:38vh;overflow:auto;margin-bottom:4px}#dups li{display:block;padding:8px 0}#dups small{display:block;font-size:14px;color:var(--ps)}
@@ -49,7 +49,7 @@ li.h{padding:16px 16px 6px;font-size:15px;font-weight:700;color:#1E6A12}
 </style></head><body><main>
 <div class="top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.4 6.8L15.6 6.8L16.6 17L3.4 17ZM7 9L7 5.8C7 4.1 8.3 2.8 10 2.8C11.7 2.8 13 4.1 13 5.8L13 9"/></svg><span id="status" role="status"></span><button id="install" hidden>Install</button><button id="share">Share</button></div>
 <div class="tabs" id="tabs" role="group" aria-label="Lists"></div>
-<div class="head"><h1 id="count">Shopping list</h1><button class="e" id="ledit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5L4.2 13L13 4.2L15.8 7L7 15.8Z"/></svg></button></div>
+<div class="head"><h1 id="count">Shopping list</h1><button class="e" id="ledit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5L4.2 13L13 4.2L15.8 7L7 15.8Z"/></svg></button><button id="wipe" hidden>Clear list</button></div>
 <form class="add" id="form"><textarea id="paste" rows="2" aria-label="Items to add" placeholder="Type an item, or paste a whole list"></textarea><div class="row"><button class="main" id="addBtn" disabled>Add</button><button type="button" id="group"></button></div></form>
 <section class="paper"><p class="note" id="note"></p><ul id="open" aria-label="To buy"></ul>
 <div id="bought" hidden><div class="bar"><h2 id="bh">Bought</h2><button id="back">Put all back</button><button id="clear">Clear</button></div><ul id="doneList" aria-label="Bought"></ul></div></section><div class="zig"></div>
@@ -57,6 +57,8 @@ li.h{padding:16px 16px 6px;font-size:15px;font-weight:700;color:#1E6A12}
 <dialog id="dlg" aria-label="Edit item"><form id="eform"><label for="ename">Edit item</label><input id="ename" autocomplete="off" maxlength="300"><label for="esec">Section</label><select id="esec"></select><label for="elist">List</label><select id="elist"></select><div class="acts"><button type="button" class="red" id="del">Delete</button><button type="button" id="cancel">Cancel</button><button class="main">Save</button></div></form></dialog>
 
 <dialog id="ldlg" aria-labelledby="lh"><h2 id="lh"></h2><form id="lform"><label for="lname">Name</label><input id="lname" autocomplete="off" maxlength="30"><div class="acts"><button type="button" class="red" id="ldel">Delete list</button><button type="button" id="lno">Cancel</button><button class="main">Save</button></div></form></dialog>
+
+<dialog id="wdlg" aria-labelledby="wh"><h2 id="wh"></h2><p id="wtext"></p><div class="acts"><button id="wno">Cancel</button><button class="main" id="wyes">Clear all</button></div></dialog>
 
 <dialog id="ddlg" aria-labelledby="dh"><h2 id="dh"></h2><ul id="dups"></ul><div class="acts"><button id="dno">Cancel</button><button id="dall">Add anyway</button><button class="main" id="dskip"></button></div></dialog>
 
@@ -177,7 +179,7 @@ const draw = () => {
   let nodes = open.map(rowOf);
   if (bySec) { const g = SECS.map(() => []); for (const x of open) g[secOf(x)].push(rowOf(x)); nodes = g.flatMap((rs, i) => (rs.length ? [heads[i], ...rs] : [])); }
   place($("open"), nodes); place($("doneList"), done.map(rowOf)); tabs(m, every);
-  $("group").textContent = bySec ? "Sections: on" : "Sections: off"; $("group").setAttribute("aria-pressed", String(bySec)); $("ledit").setAttribute("aria-label", "Edit list " + m.get(tab));
+  $("wipe").hidden = !list.length; $("group").textContent = bySec ? "Sections: on" : "Sections: off"; $("group").setAttribute("aria-pressed", String(bySec)); $("ledit").setAttribute("aria-label", "Edit list " + m.get(tab));
   $("count").textContent = open.length + " to buy"; $("bought").hidden = !done.length; $("bh").textContent = "Bought (" + done.length + ")";
   $("note").hidden = open.length > 0; $("note").replaceChildren(Object.assign(document.createElement("b"), { textContent: done.length ? "All bought" : "Start your list" }), done.length ? "" : "Paste a list from a message and each line becomes an item.");
   const waiting = Object.keys(S.pend).length;
@@ -287,6 +289,12 @@ $("ldel").onclick = () => {
   toast("Deleted " + name + (ids.length ? " and its " + ids.length + (ids.length > 1 ? " items" : " item") : ""), () => { put([listRec(id, name, false)]); change(ids, { del: false }); tab = id; pref("tab", id); draw(); });
 };
 $("clear").onclick = () => { const ids = here().filter(x => x.done).map(x => x.id); change(ids, { del: true }); toast(ids.length + " bought cleared", () => change(ids, { del: false })); };
+$("wipe").onclick = () => {
+  const n = here().length; $("wh").textContent = "Clear " + lists().get(tab) + "?";
+  $("wtext").textContent = "This removes " + (n > 1 ? "all " + n + " items" : "1 item") + ", bought ones too" + (S.host ? ", for everyone who shares this list." : "."); $("wdlg").showModal();
+};
+$("wno").onclick = () => $("wdlg").close();
+$("wyes").onclick = () => { const ids = here().map(x => x.id); $("wdlg").close(); change(ids, { del: true }); toast(ids.length > 1 ? ids.length + " items cleared" : "1 item cleared", () => change(ids, { del: false })); };
 $("back").onclick = () => { const was = here().filter(x => x.done); change(was.map(x => x.id), { done: false, doneAt: 0 }); toast(was.length + " back on the list", () => was.forEach(x => change([x.id], { done: true, doneAt: x.doneAt }))); };
 $("undo").onclick = () => { const f = undo; $("toast").hidden = true; undo = null; f?.(); };
 $("cancel").onclick = () => $("dlg").close();
