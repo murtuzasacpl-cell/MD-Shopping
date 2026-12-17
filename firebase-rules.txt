@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "lists": {
+      "$code": {
+        ".read": "$code.length >= 20",
+        ".write": "$code.length >= 20",
+        "items": {
+          "$id": {
+            ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 300 && newData.child('u').isNumber()"
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
