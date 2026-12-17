@@ -1,6 +1,6 @@
 // Keeps the app working offline, and takes in text shared from other apps.
 // Other apps on the same github.io address have their own caches: touch only those named "shopping-list-".
-const CACHE = "shopping-list-v1", SHARED = "shopping-list-shared";
+const CACHE = "shopping-list-v2", SHARED = "shopping-list-shared";
 const FILES = ["./", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

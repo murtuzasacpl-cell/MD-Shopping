@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#C6F279" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E3B10" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#C6F279,#1E3B10);--ink:light-dark(#12220A,#EEF9DF);--soft:light-dark(#3B5026,#C2D8A6);--on:light-dark(#C6F279,#1E3B10);--paper:light-dark(#fff,#F5FCEC);--pi:#12220A;--ps:#56624C;--rule:#DDE6D2}
+:root{color-scheme:light dark;--bg:#C6F279;--ink:#12220A;--soft:#3B5026;--on:#C6F279;--paper:#fff;--pi:#12220A;--ps:#56624C;--rule:#DDE6D2}
+@media(prefers-color-scheme:dark){:root{--bg:#1E3B10;--ink:#EEF9DF;--soft:#C2D8A6;--on:#1E3B10;--paper:#F5FCEC}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Roboto,system-ui,sans-serif;overflow-x:clip}
 main{max-width:640px;margin:auto;padding:16px 16px 110px}
@@ -19,7 +20,7 @@ button:disabled{opacity:.45;cursor:default}
 .top{display:flex;align-items:center;gap:8px;color:var(--soft);min-height:44px}.top svg{width:24px;flex:none}.top span{flex:1;font-size:15px}
 .top button{border:1.5px solid var(--soft);color:var(--ink);font-size:15px;padding:0 14px;min-height:40px}
 form.add{display:grid;gap:10px;margin-bottom:18px}form.add button{justify-self:start}
-textarea,input{width:100%;font:inherit;color:#12220A;background:#fff;border:2px solid #12220A;border-radius:16px;padding:12px 14px}
+textarea,input,select{width:100%;font:inherit;color:#12220A;background:#fff;border:2px solid #12220A;border-radius:16px;padding:12px 14px}
 textarea{display:block;min-height:76px;max-height:40vh;resize:vertical}::placeholder{color:#56624C}
 .paper{background:var(--paper);color:var(--pi);border-radius:16px 16px 0 0;padding:6px 0 4px}
 .zig{height:12px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50.5%) 0 0/12px 12px,linear-gradient(225deg,var(--paper) 50%,transparent 50.5%) 0 0/12px 12px;margin-top:-1px}
@@ -33,19 +34,31 @@ li{display:flex;align-items:stretch;border-bottom:1px solid var(--rule)}
 h2{font-size:17px;margin:0;flex:1}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 16px 8px}
 .bar button{border:1.5px solid var(--ps);padding:0 14px;font-size:15px}
 .note{margin:0;padding:26px 16px;text-align:center;color:var(--ps)}.note b{display:block;color:var(--pi);font-size:19px}
-dialog{border:0;border-radius:20px;padding:20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);color:var(--pi)}dialog::backdrop{background:#0009}
+dialog{border:0;border-radius:20px;padding:20px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);color:var(--pi)}dialog::backdrop{background:#0009}
 dialog h2{font-size:22px;margin-bottom:8px}dialog p{margin:0 0 14px}dialog label{display:block;font-weight:600;margin-bottom:8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:flex-end}dialog .main{background:#12220A;color:#C6F279}.red{margin-inline-end:auto;color:#B3261E;padding-inline:6px}
+select{min-height:50px}dialog label+*{margin-bottom:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 14px;padding:3px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--soft);padding:0 16px;font-size:15px}.tabs [aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.head{display:flex;align-items:center;gap:4px;margin-bottom:12px}.head h1{margin:0}.head .e{width:44px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.row #group{border:1.5px solid var(--soft);font-size:15px;padding:0 14px}
+li.h{padding:16px 16px 6px;font-size:15px;font-weight:700;color:#1E6A12}
+#dups{max-height:38vh;overflow:auto;margin-bottom:4px}#dups li{display:block;padding:8px 0}#dups small{display:block;font-size:14px;color:var(--ps)}
 #serr{color:#B3261E;margin:10px 0 0}#link{font-size:14px}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:480px;display:flex;align-items:center;gap:12px;background:#12220A;color:#EEF9DF;border:1px solid #56624C;border-radius:16px;padding:8px 8px 8px 18px;min-height:56px}#toast span{flex:1}#toast button{color:#C6F279}
 </style></head><body><main>
 <div class="top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.4 6.8L15.6 6.8L16.6 17L3.4 17ZM7 9L7 5.8C7 4.1 8.3 2.8 10 2.8C11.7 2.8 13 4.1 13 5.8L13 9"/></svg><span id="status" role="status"></span><button id="install" hidden>Install</button><button id="share">Share</button></div>
-<h1 id="count">Shopping list</h1>
-<form class="add" id="form"><textarea id="paste" rows="2" aria-label="Items to add" placeholder="Type an item, or paste a whole list"></textarea><button class="main" id="addBtn" disabled>Add</button></form>
+<div class="tabs" id="tabs" role="group" aria-label="Lists"></div>
+<div class="head"><h1 id="count">Shopping list</h1><button class="e" id="ledit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5L4.2 13L13 4.2L15.8 7L7 15.8Z"/></svg></button></div>
+<form class="add" id="form"><textarea id="paste" rows="2" aria-label="Items to add" placeholder="Type an item, or paste a whole list"></textarea><div class="row"><button class="main" id="addBtn" disabled>Add</button><button type="button" id="group"></button></div></form>
 <section class="paper"><p class="note" id="note"></p><ul id="open" aria-label="To buy"></ul>
 <div id="bought" hidden><div class="bar"><h2 id="bh">Bought</h2><button id="back">Put all back</button><button id="clear">Clear</button></div><ul id="doneList" aria-label="Bought"></ul></div></section><div class="zig"></div>
 
-<dialog id="dlg" aria-label="Edit item"><form id="eform"><label for="ename">Edit item</label><input id="ename" autocomplete="off" maxlength="300"><div class="acts"><button type="button" class="red" id="del">Delete</button><button type="button" id="cancel">Cancel</button><button class="main">Save</button></div></form></dialog>
+<dialog id="dlg" aria-label="Edit item"><form id="eform"><label for="ename">Edit item</label><input id="ename" autocomplete="off" maxlength="300"><label for="esec">Section</label><select id="esec"></select><label for="elist">List</label><select id="elist"></select><div class="acts"><button type="button" class="red" id="del">Delete</button><button type="button" id="cancel">Cancel</button><button class="main">Save</button></div></form></dialog>
+
+<dialog id="ldlg" aria-labelledby="lh"><h2 id="lh"></h2><form id="lform"><label for="lname">Name</label><input id="lname" autocomplete="off" maxlength="30"><div class="acts"><button type="button" class="red" id="ldel">Delete list</button><button type="button" id="lno">Cancel</button><button class="main">Save</button></div></form></dialog>
+
+<dialog id="ddlg" aria-labelledby="dh"><h2 id="dh"></h2><ul id="dups"></ul><div class="acts"><button id="dno">Cancel</button><button id="dall">Add anyway</button><button class="main" id="dskip"></button></div></dialog>
 
 <dialog id="sdlg" aria-labelledby="sh"><h2 id="sh">Share this list</h2>
 <form id="soff"><p>Paste your Firebase database link to start sharing, or an invite link to join someone's list.</p><label for="slink">Link</label><input id="slink" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" placeholder="https://…"><p id="serr" role="alert" hidden></p><div class="acts"><button type="button" class="x">Close</button><button class="main" id="sgo">Continue</button></div></form>
@@ -57,8 +70,10 @@ dialog h2{font-size:22px;margin-bottom:8px}dialog p{margin:0 0 14px}dialog label
 <script>
 "use strict";
 {
-const $ = id => document.getElementById(id), KEY = "shopping-list:data", rows = new Map(), own = Object.hasOwn;
-// items: id -> { name, done, at, i, doneAt, del, u }. u is the time of the last change: the newest change wins.
+const $ = id => document.getElementById(id), KEY = "shopping-list:data", rows = new Map(), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// items: id -> { name, done, at, i, doneAt, del, u, l, sec }. l is the list's id, sec a section that a person chose.
+// A list's own name is kept as "list-<id>" with kind "list". It has del: true, so that a phone on the first version never shows it as an item.
+// u is the time of the last change: the newest change wins.
 // pend: ids that the shared list does not have yet. host and code: the shared list, empty when there is none.
 const blank = () => ({ items: {}, pend: {}, host: "", code: "" });
 const read = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && d.items && d.pend ? { ...blank(), ...d } : blank(); } catch { return blank(); } };
@@ -79,6 +94,44 @@ const itemsOf = text => {
   return parts.map(p => p.replace(/^\s*[-*•]\s+/, "").replace(/\s+/g, " ").trim().slice(0, 300)).filter(Boolean);
 };
 
+// ---- sections: the first rule that fits wins, so the special cases stand before the plain words
+const SECS = ["Vegetables & fruit", "Meat & fish", "Dairy & eggs", "Bread & bakery", "Food cupboard", "Snacks & drinks", "Cleaning & home", "Personal care", "Health & baby", "Other"];
+const RULES = [
+  [3, "sponge cake|cup ?cake"],
+  [0, "spring onion|(green|red|yellow|bell|sweet) pepper|(french|green|runner) bean|water melon|egg plant|baby (potato|corn|carrot|marrow|spinach)|sweet ?corn|fresh (coriander|chilli|herb)"],
+  [7, "toothpaste|tooth ?brush|colgate|sensodyne|close ?up|shampoo|conditioner|lotion|deodorant|(hand|body|face) ?wash|(bath|bathing|toilet|beauty) soap|sanitary|always|pad|razor|shaving|vaseline|nivea|geisha|lux|dove|dettol soap|imperial leather|cotton (wool|bud)|hair|perfume|comb|lip ?balm|mouthwash|talcum"],
+  [8, "panadol|paracetamol|medicine|dawa|tablet|cough|bandage|plaster|diaper|pampers|huggies|softcare|baby|wipe|cerelac|vitamin|antiseptic|dettol|eno|first aid|ors"],
+  [6, "omo|ariel|persil|toss|surf|downy|sta ?soft|jik|bleach|sunlight|washing|bar soap|detergent|morning fresh|vim|harpic|toilet|tissue|serviette|napkin|towel|sponge|scourer|scrub|steel wool|steelo|mop|broom|brush|duster|bucket|bin|garbage|trash|foil|cling|dish|utensil|candle|match ?box|matches|bulb|battery|batteries|doom|insecticide|air freshener|cleaner|floor polish|shoe polish|kiwi polish|glove"],
+  [7, "soap|sabuni"],
+  [2, "ice ?cream|milk powder|powdered milk"],
+  [4, "sauce|ketchup|peptang|paste|puree|cube|royco|knorr|mchuzi|spice|masala|(baking|chilli|chili|garlic|onion|ginger|curry|coriander|custard) powder|baking soda|vinegar|siki|oil|mafuta|ghee|flour|unga|atta|maida|besan|ugali|jogoo|ajab|pembe|soko|exe|rice|mchele|chawal|basmati|pishori|sugar|sukari|salt|chumvi|pepper|spaghetti|pasta|macaroni|noodle|indomie|vermicelli|bean|maharagwe|lentil|dal|daal|dhal|ndengu|green gram|kamande|rajma|chana|chickpea|moong|urad|toor|poha|pawa|sooji|suji|rava|semolina|sabudana|oat|cereal|weetabix|corn ?flakes|honey|asali|jam|peanut butter|peanut|groundnut|njugu|coconut (milk|cream)|jeera|haldi|turmeric|cumin|cardamom|elaichi|cinnamon|clove|hing|mustard|papad|pickle|achar|jaggery|gur|yeast|custard|canned|tinned|mayonnaise|mayo|syrup|idli|dosa"],
+  [5, "tea|chai|majani|coffee|nescafe|kahawa|milo|cocoa|chocolate|juice|soda|coke|coca ?cola|pepsi|fanta|sprite|stoney|water|maji|squash|quencher|biscuit|cookie|crisp|chip|sweets|candy|candies|popcorn|snack|namkeen|chevda|chevdo|sev|bhujia|beer|wine"],
+  [1, "chicken|kuku|beef|mutton|goat|mbuzi|lamb|meat|nyama|mince|kheema|keema|fish|samaki|tilapia|omena|prawn|sausage|smokie|bacon|ham|liver|maini|tuna|salmon|kebab|pork|turkey"],
+  [2, "milk|maziwa|doodh|dudh|mala|lala|yoghurt|yogurt|curd|dahi|cheese|paneer|butter|blue ?band|margarine|cream|egg|mayai|anda"],
+  [3, "bread|mkate|bun|cake|chapati|chapo|naan|roti|pita|roll|croissant|doughnut|donut|mandazi|toast|pav|tortilla"],
+  [0, "vegetable|mboga|sabzi|sabji|fruit|matunda|onion|kitunguu|vitunguu|pyaz|tomato|nyanya|tamatar|potato|viazi|aloo|carrot|karoti|gajar|cabbage|kabeji|gobi|cauliflower|broccoli|spinach|palak|sukuma|kale|terere|managu|kunde|okra|bhindi|bhinda|brinjal|baingan|eggplant|aubergine|biringanya|capsicum|hoho|cucumber|kakdi|courgette|zucchini|pumpkin|lauki|dudhi|karela|tindora|methi|dhania|coriander|mint|pudina|parsley|garlic|lasun|lehsun|ginger|adrak|tangawizi|chilli|chili|chillies|mirchi|pilipili|lettuce|beetroot|radish|mooli|celery|leek|peas|matar|maize|corn|mahindi|cassava|mhogo|arrowroot|nduma|avocado|banana|ndizi|matoke|apple|orange|chungwa|lemon|ndimu|lime|limau|mango|embe|pineapple|nanasi|pawpaw|papaya|watermelon|melon|tikiti|grape|passion|strawberry|strawberries|pear|plum|guava|coconut|nazi|dates|mushroom|salad"],
+].map(([n, w]) => [n, new RegExp("(^|[^\\p{L}])(" + w + ")(e?s)?(?![\\p{L}])", "iu")]);
+const auto = name => { const m = RULES.find(([, re]) => re.test(name)); return m ? m[0] : 9; };
+const secOf = x => { const i = SECS.indexOf(x.sec); return i < 0 ? auto(x.name) : i; };
+// the same thing in other words: "Milk 2L", "milk" and "Tomatoes 2kgs", "tomato"
+const keyOf = name => {
+  const t = name.toLowerCase(), k = t.replace(/\d+([.,]\d+)?\s*(kgs?|kilos?|g|gms?|grams?|l|lt|lts?|ltrs?|litres?|liters?|ml|pcs?|pieces?|packs?|packets?|pkts?|trays?|dozens?|x|bunch(es)?|tins?|bottles?)?(?![\p{L}\d])/gu, " ")
+    .split(/[^\p{L}\d]+/u).filter(w => w && !["packet", "pack", "tray", "kg", "kgs", "of", "x"].includes(w)).map(w => (w.length < 4 ? w : w.replace(/oes$/, "o").replace(/ies$/, "y").replace(/([^s])s$/, "$1"))).join(" ");
+  return k || t.trim();
+};
+
+// ---- the separate lists
+const DEF = { main: "Supermarket", market: "Market", pharmacy: "Pharmacy" }, pref = (k, v) => { try { if (v === undefined) return localStorage.getItem("shopping-list:" + k); localStorage.setItem("shopping-list:" + k, v); } catch { return null; } };
+let tab = pref("tab") || "main", bySec = pref("sections") !== "off", drawn = "", leditId = null, waitingAdd = null;
+const lists = () => {
+  const m = new Map(Object.entries(DEF));
+  for (const [id, x] of Object.entries(S.items).filter(([id, x]) => x.kind === "list" && id.startsWith("list-")).sort((a, b) => a[1].at - b[1].at)) { const l = id.slice(5); if (x.gone && l !== "main") m.delete(l); else m.set(l, x.name); }
+  return m;
+};
+const listRec = (id, name, gone) => ["list-" + id, { name, kind: "list", gone, done: false, at: S.items["list-" + id]?.at || Date.now(), i: 0, doneAt: 0, del: true }];
+// an item whose list is gone shows in the first list, so nothing gets lost
+const inList = (x, m) => (m.has(x.l) ? x.l : "main");
+
 // ---- the list on the screen
 const toast = (text, back) => { clearTimeout(timer); undo = back || null; $("toast").firstChild.textContent = text; $("undo").hidden = !back; $("toast").hidden = false; timer = setTimeout(() => { $("toast").hidden = true; undo = null; }, 8000); };
 const all = () => Object.entries(S.items).filter(([, x]) => !x.del).map(([id, x]) => ({ id, ...x }));
@@ -89,7 +142,7 @@ const rowOf = it => {
   if (!r) {
     r = document.createElement("li"); r.innerHTML = PEN;
     r.children[0].onclick = () => { const now = S.items[it.id]; if (now) change([it.id], { done: !now.done, doneAt: now.done ? 0 : Date.now() }); };
-    r.children[1].onclick = () => { const now = S.items[it.id]; if (now) { editing = it.id; $("ename").value = now.name; $("dlg").showModal(); } };
+    r.children[1].onclick = () => { const now = S.items[it.id]; if (now) openEdit(it.id, now); };
     rows.set(it.id, r);
   }
   const [t, e] = r.children; r.className = it.done ? "done" : ""; t.setAttribute("aria-checked", String(!!it.done));
@@ -97,11 +150,34 @@ const rowOf = it => {
   e.setAttribute("aria-label", "Edit " + it.name);
   return r;
 };
-const place = (ul, list) => { list.forEach((it, i) => { const r = rowOf(it); if (ul.children[i] !== r) ul.insertBefore(r, ul.children[i] || null); }); while (ul.children.length > list.length) ul.lastChild.remove(); };
+const option = (value, text) => Object.assign(document.createElement("option"), { value, textContent: text });
+const openEdit = (id, now) => {
+  const m = lists(); editing = id; $("ename").value = now.name;
+  $("esec").replaceChildren(option("", "Automatic (" + SECS[auto(now.name)] + ")"), ...SECS.map(x => option(x, x))); $("esec").value = SECS.includes(now.sec) ? now.sec : "";
+  $("elist").replaceChildren(...[...m].map(([l, n]) => option(l, n))); $("elist").value = inList(now, m);
+  $("dlg").showModal();
+};
+const heads = SECS.map(x => Object.assign(document.createElement("li"), { className: "h", textContent: x }));
+const place = (ul, nodes) => { nodes.forEach((r, i) => { if (ul.children[i] !== r) ul.insertBefore(r, ul.children[i] || null); }); while (ul.children.length > nodes.length) ul.lastChild.remove(); };
+const tabs = (m, every) => {
+  const n = {}; for (const x of every) if (!x.done) { const l = inList(x, m); n[l] = (n[l] || 0) + 1; }
+  const sig = JSON.stringify([tab, [...m], n]); if (sig === drawn) return; drawn = sig;
+  const had = document.activeElement?.parentNode === $("tabs") ? document.activeElement.dataset.l : null;
+  $("tabs").replaceChildren(...[...m].map(([l, name]) => {
+    const b = Object.assign(document.createElement("button"), { textContent: name + (n[l] ? " (" + n[l] + ")" : "") }); b.dataset.l = l; b.setAttribute("aria-pressed", String(l === tab));
+    b.onclick = () => { tab = l; pref("tab", l); draw(); $("tabs").querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" }); }; return b;
+  }), Object.assign(document.createElement("button"), { textContent: "+ New list", onclick: () => openList(null) }));
+  if (had) [...$("tabs").children].find(b => b.dataset.l === had)?.focus();
+};
+const here = () => { const m = lists(); return all().filter(x => inList(x, m) === tab); };
 const draw = () => {
-  const list = all(), ids = new Set(list.map(x => x.id)), open = list.filter(x => !x.done).sort((a, b) => b.at - a.at || a.i - b.i), done = list.filter(x => x.done).sort((a, b) => b.doneAt - a.doneAt || a.i - b.i);
+  const m = lists(), every = all(); if (!m.has(tab)) tab = "main";
+  const list = every.filter(x => inList(x, m) === tab), ids = new Set(list.map(x => x.id)), open = list.filter(x => !x.done).sort((a, b) => b.at - a.at || a.i - b.i), done = list.filter(x => x.done).sort((a, b) => b.doneAt - a.doneAt || a.i - b.i);
   for (const [id, r] of rows) if (!ids.has(id)) { r.remove(); rows.delete(id); }
-  place($("open"), open); place($("doneList"), done);
+  let nodes = open.map(rowOf);
+  if (bySec) { const g = SECS.map(() => []); for (const x of open) g[secOf(x)].push(rowOf(x)); nodes = g.flatMap((rs, i) => (rs.length ? [heads[i], ...rs] : [])); }
+  place($("open"), nodes); place($("doneList"), done.map(rowOf)); tabs(m, every);
+  $("group").textContent = bySec ? "Sections: on" : "Sections: off"; $("group").setAttribute("aria-pressed", String(bySec)); $("ledit").setAttribute("aria-label", "Edit list " + m.get(tab));
   $("count").textContent = open.length + " to buy"; $("bought").hidden = !done.length; $("bh").textContent = "Bought (" + done.length + ")";
   $("note").hidden = open.length > 0; $("note").replaceChildren(Object.assign(document.createElement("b"), { textContent: done.length ? "All bought" : "Start your list" }), done.length ? "" : "Paste a list from a message and each line becomes an item.");
   const waiting = Object.keys(S.pend).length;
@@ -114,12 +190,13 @@ const change = (ids, d) => put(ids.filter(id => S.items[id]).map(id => [id, { ..
 // ---- the shared list: Firebase Realtime Database by its web address, with no library
 const base = (host = S.host, code = S.code) => "https://" + host + "/lists/" + code + "/items.json";
 const good = x => x && typeof x === "object" && typeof x.name === "string" && Number.isFinite(x.u);
-const clean = x => ({ name: x.name.slice(0, 300), done: !!x.done, at: +x.at || 0, i: +x.i || 0, doneAt: +x.doneAt || 0, del: !!x.del, u: x.u });
+const clean = x => ({ name: x.name.slice(0, 300), done: !!x.done, at: +x.at || 0, i: +x.i || 0, doneAt: +x.doneAt || 0, del: !!x.del, u: x.u, l: typeof x.l === "string" ? x.l.slice(0, 40) : "main", sec: typeof x.sec === "string" ? x.sec.slice(0, 40) : "", ...(x.kind === "list" ? { kind: "list", gone: !!x.gone } : {}) });
 const take = (id, r) => {
   const l = own(S.items, id) ? S.items[id] : null;
   if (r === null) { if (!S.pend[id]) delete S.items[id]; return; }
   if (!good(r) || (!l && S.pend[id])) return;
-  if (!l || r.u > l.u) { S.items[id] = clean(r); delete S.pend[id]; } else if (r.u === l.u) delete S.pend[id];
+  // on a tie the shared copy wins: it may hold fields that an older version left out here
+  if (!l || r.u >= l.u) { S.items[id] = clean(r); delete S.pend[id]; }
 };
 const heard = (kind, e) => {
   let m; try { m = JSON.parse(e.data); } catch { return; }
@@ -172,18 +249,49 @@ const askJoin = to => {
 
 // ---- buttons
 $("paste").oninput = buttons;
+const addNames = names => {
+  $("paste").value = ""; buttons(); if (!names.length) return;
+  const at = Date.now(), chosen = {}; for (const x of Object.values(S.items).filter(x => x.sec && x.kind !== "list").sort((a, b) => a.u - b.u)) chosen[keyOf(x.name)] = x.sec;
+  const list = names.map((name, i) => [rid(16), { name, done: false, at, i, doneAt: 0, del: false, l: tab, sec: chosen[keyOf(name)] || "" }]);
+  put(list); toast(names.length > 1 ? names.length + " items added" : "Added " + names[0], () => change(list.map(x => x[0]), { del: true }));
+};
 $("form").onsubmit = e => {
   e.preventDefault(); const names = itemsOf($("paste").value); if (!names.length) return;
-  const at = Date.now(), list = names.map((name, i) => [rid(16), { name, done: false, at, i, doneAt: 0, del: false }]);
-  $("paste").value = ""; buttons(); put(list);
-  toast(names.length > 1 ? names.length + " items added" : "Added " + names[0], () => change(list.map(x => x[0]), { del: true }));
+  // what is still to buy, in any list, or stands twice in the pasted text
+  const m = lists(), have = new Map(), fresh = [], dups = [];
+  for (const x of all()) if (!x.done) have.set(keyOf(x.name), '"' + x.name + '" is in ' + m.get(inList(x, m)));
+  for (const name of names) { const k = keyOf(name); if (have.has(k)) dups.push([name, have.get(k)]); else { fresh.push(name); have.set(k, '"' + name + '" is also in this text'); } }
+  if (!dups.length) { addNames(names); return; }
+  waitingAdd = { names, fresh };
+  $("dh").textContent = dups.length > 1 ? dups.length + " items are already on your list" : "Already on your list";
+  $("dups").replaceChildren(...dups.map(([name, why]) => { const li = document.createElement("li"); li.append(name, Object.assign(document.createElement("small"), { textContent: why })); return li; }));
+  $("dskip").textContent = fresh.length ? "Skip, add other " + fresh.length : "Don't add"; $("dall").textContent = names.length > 1 ? "Add all " + names.length : "Add anyway"; $("ddlg").showModal();
 };
-$("clear").onclick = () => { const ids = all().filter(x => x.done).map(x => x.id); change(ids, { del: true }); toast(ids.length + " bought cleared", () => change(ids, { del: false })); };
-$("back").onclick = () => { const was = all().filter(x => x.done); change(was.map(x => x.id), { done: false, doneAt: 0 }); toast(was.length + " back on the list", () => was.forEach(x => change([x.id], { done: true, doneAt: x.doneAt }))); };
+$("dno").onclick = () => $("ddlg").close();
+$("dall").onclick = () => { $("ddlg").close(); addNames(waitingAdd.names); };
+$("dskip").onclick = () => { $("ddlg").close(); addNames(waitingAdd.fresh); };
+$("group").onclick = () => { bySec = !bySec; pref("sections", bySec ? "on" : "off"); draw(); };
+const openList = id => { leditId = id; $("lh").textContent = id ? "Edit list" : "New list"; $("lname").value = id ? lists().get(id) : ""; $("ldel").hidden = !id || id === "main"; $("ldlg").showModal(); };
+$("ledit").onclick = () => openList(tab);
+$("lno").onclick = () => $("ldlg").close();
+$("lform").onsubmit = e => {
+  e.preventDefault(); const name = $("lname").value.trim(); if (!name) return; $("ldlg").close();
+  const same = [...lists()].find(([l, n]) => n.toLowerCase() === name.toLowerCase() && l !== leditId);
+  if (same) { if (!leditId) { tab = same[0]; pref("tab", tab); draw(); } toast("You already have a list called " + same[1] + "."); return; }
+  if (!leditId) { leditId = rid(10); tab = leditId; pref("tab", tab); }
+  put([listRec(leditId, name, false)]);
+};
+$("ldel").onclick = () => {
+  const id = leditId, m = lists(), name = m.get(id), ids = all().filter(x => inList(x, m) === id).map(x => x.id); $("ldlg").close(); if (!name) return;
+  change(ids, { del: true }); put([listRec(id, name, true)]);
+  toast("Deleted " + name + (ids.length ? " and its " + ids.length + (ids.length > 1 ? " items" : " item") : ""), () => { put([listRec(id, name, false)]); change(ids, { del: false }); tab = id; pref("tab", id); draw(); });
+};
+$("clear").onclick = () => { const ids = here().filter(x => x.done).map(x => x.id); change(ids, { del: true }); toast(ids.length + " bought cleared", () => change(ids, { del: false })); };
+$("back").onclick = () => { const was = here().filter(x => x.done); change(was.map(x => x.id), { done: false, doneAt: 0 }); toast(was.length + " back on the list", () => was.forEach(x => change([x.id], { done: true, doneAt: x.doneAt }))); };
 $("undo").onclick = () => { const f = undo; $("toast").hidden = true; undo = null; f?.(); };
 $("cancel").onclick = () => $("dlg").close();
 $("del").onclick = () => { const id = editing, it = S.items[id]; $("dlg").close(); if (it) { change([id], { del: true }); toast("Deleted " + it.name, () => change([id], { del: false })); } };
-$("eform").onsubmit = e => { e.preventDefault(); const name = $("ename").value.trim(); if (!name) return; if (S.items[editing] && S.items[editing].name !== name) change([editing], { name }); $("dlg").close(); };
+$("eform").onsubmit = e => { e.preventDefault(); const name = $("ename").value.trim(); if (!name) return; const x = S.items[editing], sec = $("esec").value, l = $("elist").value; if (x && (x.name !== name || (x.sec || "") !== sec || inList(x, lists()) !== l)) change([editing], { name, sec, l }); $("dlg").close(); };
 const shareView = () => { $("soff").hidden = !!S.host; $("son").hidden = !S.host; $("serr").hidden = true; $("link").value = S.host ? invite() : ""; };
 $("share").onclick = () => { shareView(); $("sdlg").showModal(); };
 document.querySelectorAll(".x").forEach(b => { b.onclick = () => $("sdlg").close(); });
@@ -223,7 +331,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 const fromHash = () => { const to = inviteOf(location.hash); if (location.hash) history.replaceState(null, "", location.pathname); if (to) askJoin(to); };
 addEventListener("hashchange", fromHash);
 // items deleted over 30 days ago leave for good
-for (const [id, x] of Object.entries(S.items)) if (x.del && Date.now() - x.u > 30 * 864e5) { delete S.items[id]; if (S.host) S.pend[id] = 1; }
+for (const [id, x] of Object.entries(S.items)) if (x.del && (x.kind !== "list" || x.gone) && Date.now() - x.u > 30 * 864e5) { delete S.items[id]; if (S.host) S.pend[id] = 1; }
 save(); buttons(); connect(); fromHash();
 if (new URLSearchParams(location.search).has("shared")) (async () => {
   history.replaceState(null, "", location.pathname);
